@@ -10,6 +10,11 @@
 
     <header class="main-header">
         <h1>Juegos de Psicología</h1>
+        <nav class="game-navigation">
+            <button class="nav-btn active" data-game="0">Juego 1</button>
+            <button class="nav-btn" data-game="1">Juego 2</button>
+            <button class="nav-btn" data-game="2">Juego 3</button>
+        </nav>
         <button id="theme-switcher" class="theme-button" aria-label="Cambiar tema">🌙</button>
     </header>
 
@@ -51,8 +56,8 @@
 
         <!-- JUEGO 3: CUESTIONARIO -->
         <section id="game-3" class="game-section">
-            <h2>Juego 3: Trastornos de Ansiedad</h2>
-            <p>Responde a las siguientes preguntas. ¡Las correctas desaparecerán!</p>
+            <h2>Juego 3: Manifestaciones en Trastornos Específicos de Ansiedad</h2>
+            <p>Responde a las siguientes preguntas de opción múltiple. ¡Las preguntas respondidas correctamente desaparecerán!</p>
             <div class="progress-bar-container"><div id="progress-bar-3" class="progress-bar"></div></div>
 
             <div id="quiz-container">
@@ -127,25 +132,22 @@
         },
         "game3": {
             "questions": [
-                { "question": "Las conductas inhibitorias involuntarias (postura rígida, comunicación inarticulada, tartamudez, etc.) son comunes.", "options": ["Fobia Social", "TEPT", "TOC", "Trastorno de Angustia", "TAG"], "answer": "Fobia Social"},
-                { "question": "Síntomas adicionales incluyen: inquietud o impaciencia, fatigabilidad fácil, dificultad para concentrarse, irritabilidad, tensión muscular y alteraciones del sueño.", "options": ["Trastorno de Angustia", "TEPT", "TAG", "TOC", "Fobia Social"], "answer": "TAG"},
-                { "question": "Un aspecto clave es la interpretación catastrófica de sensaciones corporales como indicativas de un desastre inminente.", "options": ["TAG", "Trastorno de Angustia", "TEPT", "Fobia Social", "TOC"], "answer": "Trastorno de Angustia"},
+                { "question": "Las conductas inhibitorias involuntarias (postura rígida, comunicación inarticulada, tartamudez, dificultad para encontrar palabras, quedarse mudo) son comunes.", "options": ["Fobia Social", "TEPT", "TOC", "Trastorno de Angustia", "TAG"], "answer": "Fobia Social"},
+                { "question": "Síntomas adicionales incluyen: inquietud o impaciencia, fatigabilidad fácil, dificultad para concentrarse o tener la mente en blanco, irritabilidad, tensión muscular y alteraciones del sueño.", "options": ["Trastorno de Angustia", "TEPT", "TAG", "TOC", "Fobia Social"], "answer": "TAG"},
+                { "question": "Un aspecto clave es la interpretación catastrófica de estas sensaciones corporales como indicativas de un desastre inminente. También hay una aprensión a futuras crisis de angustia y búsqueda excesiva de seguridad.", "options": ["TAG", "Trastorno de Angustia", "TEPT", "Fobia Social", "TOC"], "answer": "Trastorno de Angustia"},
                 { "question": "Ocurre en respuesta a uno o más estresores traumáticos.", "options": ["TAG", "TEPT", "TOC", "Trastorno de Angustia", "Fobia Social"], "answer": "TEPT"},
-                { "question": "La ansiedad se centra en la posibilidad de mostrar síntomas de ansiedad que sean percibidos por otros como debilidad o incompetencia.", "options": ["TOC", "TAG", "Fobia Social", "Trastorno de Angustia", "TEPT"], "answer": "Fobia Social"},
-                { "question": "Se caracteriza por una ansiedad y preocupación excesivas, crónicas y generalizadas que duran al menos 6 meses.", "options": ["Trastorno de Angustia", "TAG", "TEPT", "TOC", "Fobia Social"], "answer": "TAG"},
-                { "question": "Los síntomas de una crisis de angustia son: palpitaciones, sudoración, temblores, sensación de ahogo, miedo a morir, etc.", "options": ["TAG", "TEPT", "Trastorno de Angustia", "TOC", "Fobia Social"], "answer": "Trastorno de Angustia"},
-                { "question": "Implica un miedo acusado y persistente a situaciones sociales o actuaciones públicas por temor a ser evaluado negativamente.", "options": ["TOC", "TEPT", "Trastorno de Angustia", "Fobia Social", "TAG"], "answer": "Fobia Social"},
-                { "question": "Una característica prominente es la 'meta-preocupación' (preocupación sobre la preocupación).", "options": ["TEPT", "TOC", "TAG", "Trastorno de Angustia", "Fobia Social"], "answer": "TAG"},
-                { "question": "Las características principales son la aparición repetida de obsesiones y/o compulsiones.", "options": ["Trastorno de Angustia", "TOC", "TAG", "TEPT", "Fobia Social"], "answer": "TOC"},
-                { "question": "Existe un sesgo atencional para la amenaza social y una sobreestimación de la probabilidad y gravedad de la evaluación negativa.", "options": ["TAG", "TOC", "TEPT", "Fobia Social", "Trastorno de Angustia"], "answer": "Fobia Social"},
+                { "question": "La ansiedad se centra en la posibilidad de mostrar síntomas de ansiedad (como ruborizarse, sudar, temblar) que sean percibidos por otros como debilidad o incompetencia.", "options": ["TOC", "TAG", "Fobia Social", "Trastorno de Angustia", "TEPT"], "answer": "Fobia Social"},
+                { "question": "Se caracteriza por una ansiedad y preocupación excesivas, crónicas y generalizadas sobre una amplia gama de acontecimientos o actividades, difíciles de controlar, y que duran al menos 6 meses.", "options": ["Trastorno de Angustia", "TAG", "TEPT", "TOC", "Fobia Social"], "answer": "TAG"},
+                { "question": "Los síntomas de una crisis de angustia son: palpitaciones, sudoración, temblores, sensación de ahogo, sensación de atragantarse, opresión/malestar torácico, náuseas/molestias abdominales, inestabilidad/mareo/desmayo, desrealización/despersonalización, parestesias (entumecimiento/hormigueo), escalofríos o sofocaciones, miedo a perder el control o a volverse loco, y miedo a morir.", "options": ["TAG", "TEPT", "Trastorno de Angustia", "TOC", "Fobia Social"], "answer": "Trastorno de Angustia"},
+                { "question": "Implica un miedo acusado y persistente a situaciones sociales o actuaciones públicas por temor a ser evaluado negativamente, lo que llevaría a vergüenza, humillación o azoramiento.", "options": ["TOC", "TEPT", "Trastorno de Angustia", "Fobia Social", "TAG"], "answer": "Fobia Social"},
+                { "question": "Una característica prominente es la \"meta-preocupación\" (preocupación sobre la preocupación), donde el individuo valora negativamente el significado, la incidencia y la incontrolabilidad de su preocupación.", "options": ["TEPT", "TOC", "TAG", "Trastorno de Angustia", "Fobia Social"], "answer": "TAG"},
+                { "question": "Las características principales son la aparición repetida de obsesiones (pensamientos, imágenes o impulsos intrusos indeseados) y/o compulsiones (conductas repetitivas o actos mentales).", "options": ["Trastorno de Angustia", "TOC", "TAG", "TEPT", "Fobia Social"], "answer": "TOC"},
+                { "question": "Existe un sesgo atencional para la amenaza social y una sobreestimación de la probabilidad y gravedad de la evaluación negativa de los demás.", "options": ["TAG", "TOC", "TEPT", "Fobia Social", "Trastorno de Angustia"], "answer": "Fobia Social"},
                 { "question": "Hay una alta auto-conciencia y auto-crítica en situaciones sociales temidas.", "options": ["TEPT", "Fobia Social", "TOC", "TAG", "Trastorno de Angustia"], "answer": "Fobia Social"},
-                { "question": "Síntomas incluyen: reexperimentación (flashbacks), evitación de estímulos asociados al trauma y embotamiento emocional.", "options": ["TOC", "TEPT", "TAG", "Trastorno de Angustia", "Fobia Social"], "answer": "TEPT"},
-                { "question": "Se caracteriza por crisis de angustia inesperadas y recurrentes que alcanzan su máxima expresión en 10 minutos.", "options": ["TAG", "TEPT", "Trastorno de Angustia", "TOC", "Fobia Social"], "answer": "Trastorno de Angustia"},
-                { "question": "Las obsesiones suelen asociarse con una elevación significativa de ansiedad, seguidas por una compulsión para reducir el malestar.", "options": ["TOC", "TAG", "TEPT", "Trastorno de Angustia", "Fobia Social"], "answer": "TOC"},
-                { "question": "La ansiedad anticipatoria es muy intensa y lleva a una evitación extensiva.", "options": ["TOC", "TAG", "Fobia Social", "TEPT", "Trastorno de Angustia"], "answer": "Fobia Social"},
-                { "question": "Título del trastorno: Trastorno de Ansiedad Generalizada.", "options": ["TOC", "TAG", "Fobia Social", "TEPT", "Trastorno de Angustia"], "answer": "TAG"},
-                { "question": "Título del trastorno: Trastorno Obsesivo-Compulsivo.", "options": ["TOC", "TAG", "TEPT", "Trastorno de Angustia", "Fobia Social"], "answer": "TOC"},
-                { "question": "Título del trastorno: Trastorno por Estrés Postraumático.", "options": ["TEPT", "Fobia Social", "TOC", "TAG", "Trastorno de Angustia"], "answer": "TEPT"}
+                { "question": "Síntomas incluyen: reexperimentación (recuerdos intrusos, sueños, flashbacks); evitación de estímulos asociados al trauma (pensamientos, sentimientos, conversaciones, lugares, personas); embotamiento emocional (reducción del interés en actividades, desapego, restricción del afecto, sensación de futuro desolador); y síntomas persistentes de aumento de activación (dificultades para dormir, irritabilidad o ataques de ira, dificultades para concentrarse, hipervigilancia, respuestas exageradas de sobresalto).", "options": ["TOC", "TEPT", "TAG", "Trastorno de Angustia", "Fobia Social"], "answer": "TEPT"},
+                { "question": "Se caracteriza por crisis de angustia inesperadas y recurrentes, que son períodos discretos de miedo e incomodidad intensos que surgen repentinamente y alcanzan su máxima expresión en 10 minutos.", "options": ["TAG", "TEPT", "Trastorno de Angustia", "TOC", "Fobia Social"], "answer": "Trastorno de Angustia"},
+                { "question": "Las obsesiones suelen asociarse con una elevación significativa de ansiedad, angustia o culpabilidad, seguidas por una compulsión que busca reducir ese malestar o prevenir el resultado temido.", "options": ["TOC", "TAG", "TEPT", "Trastorno de Angustia", "Fobia Social"], "answer": "TOC"},
+                { "question": "La ansiedad anticipatoria es muy intensa y lleva a una evitación extensiva.", "options": ["TOC", "TAG", "Fobia Social", "TEPT", "Trastorno de Angustia"], "answer": "Fobia Social"}
             ]
         }
     }

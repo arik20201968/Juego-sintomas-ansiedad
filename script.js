@@ -64,23 +64,40 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // --- LÓGICA DE NAVEGACIÓN ENTRE JUEGOS ---
     function showGame(index) {
+        currentGameIndex = index;
         gameSections.forEach((section, i) => {
             section.classList.toggle('active', i === index);
         });
+
+        // Actualizar botones de navegación
+        const navButtons = document.querySelectorAll('.nav-btn');
+        navButtons.forEach((btn, i) => {
+            btn.classList.toggle('active', i === index);
+        });
+
         nextGameBtn.classList.add('hidden');
+        setupGame(currentGameIndex);
     }
-    
+
     function nextGame() {
         if (currentGameIndex < gameSections.length - 1) {
-            currentGameIndex++;
-            setupGame(currentGameIndex);
-            showGame(currentGameIndex);
+            showGame(currentGameIndex + 1);
         }
     }
 
     // --- CONFIGURACIÓN GENERAL DE JUEGOS ---
     function setupGame(index) {
-        switch(index) {
+        // Reiniciar el estado del juego si es necesario
+        if (!gameStates[index].initialized) {
+            gameStates[index].progress = 0;
+            gameStates[index].completed = false;
+            gameStates[index].initialized = true;
+
+            // Actualizar barra de progreso
+            document.getElementById(`progress-bar-${index + 1}`).style.width = '0%';
+        }
+
+        switch (index) {
             case 0: initGame1(); break;
             case 1: initGame2(); break;
             case 2: initGame3(); break;
@@ -110,12 +127,12 @@ document.addEventListener('DOMContentLoaded', () => {
             }, 500);
         }
     }
-    
+
     // --- LÓGICA DEL JUEGO 1: COMPLETAR LA FRASE ---
     function initGame1() {
         const optionsContainer = document.getElementById('options-container-1');
         const dropZones = document.querySelectorAll('#game-1 .drop-zone');
-        
+
         const shuffledOptions = shuffleArray([...gameData.game1.options]);
         optionsContainer.innerHTML = '';
         shuffledOptions.forEach(opt => {
@@ -132,14 +149,14 @@ document.addEventListener('DOMContentLoaded', () => {
         dropZones.forEach(zone => {
             zone.addEventListener('dragover', e => {
                 e.preventDefault();
-                if(!zone.classList.contains('correct')) zone.classList.add('drag-over');
+                if (!zone.classList.contains('correct')) zone.classList.add('drag-over');
             });
             zone.addEventListener('dragleave', () => zone.classList.remove('drag-over'));
             zone.addEventListener('drop', e => {
                 e.preventDefault();
                 zone.classList.remove('drag-over');
                 const draggedId = document.querySelector('.dragging').id;
-                
+
                 if (zone.dataset.correctId === draggedId) {
                     const draggedElement = document.getElementById(draggedId);
                     draggedElement.classList.remove('dragging');
@@ -169,7 +186,7 @@ document.addEventListener('DOMContentLoaded', () => {
             draggable.addEventListener('dragstart', () => draggable.classList.add('dragging'));
             draggable.addEventListener('dragend', () => draggable.classList.remove('dragging'));
         });
-        
+
         dropZones.forEach(zone => {
             zone.addEventListener('dragover', e => {
                 e.preventDefault();
@@ -180,7 +197,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 e.preventDefault();
                 zone.classList.remove('drag-over');
                 const draggedElement = document.querySelector('.dragging');
-                
+
                 if (draggedElement.dataset.category === zone.dataset.category) {
                     draggedElement.classList.remove('dragging');
                     draggedElement.setAttribute('draggable', 'false');
@@ -201,16 +218,16 @@ document.addEventListener('DOMContentLoaded', () => {
             const questionBlock = document.createElement('div');
             questionBlock.className = 'question-block';
             questionBlock.id = `question-${index}`;
-            
+
             const shuffledOptions = shuffleArray([...q.options]);
-            let optionsHTML = shuffledOptions.map(opt => 
+            let optionsHTML = shuffledOptions.map(opt =>
                 `<button class="option-btn" data-answer="${q.answer}">${opt}</button>`
             ).join('');
 
             questionBlock.innerHTML = `<p>${q.question}</p><div class="options-grid">${optionsHTML}</div>`;
             quizContainer.appendChild(questionBlock);
         });
-        
+
         document.querySelectorAll('#game-3 .option-btn').forEach(btn => {
             btn.addEventListener('click', handleQuizAnswer);
         });
@@ -227,16 +244,16 @@ document.addEventListener('DOMContentLoaded', () => {
             requestAnimationFrame(() => {
                 questionBlock.classList.add('disappearing');
             });
-            
+
             questionBlock.addEventListener('transitionend', () => questionBlock.remove(), { once: true });
-            
+
             updateProgress(2);
         } else {
             selectedBtn.classList.add('incorrect');
             setTimeout(() => selectedBtn.classList.remove('incorrect'), 500);
         }
     }
-    
+
     // --- FUNCIÓN UTILITARIA PARA ALEATORIZAR ARRAYS ---
     function shuffleArray(array) {
         for (let i = array.length - 1; i > 0; i--) {
@@ -249,8 +266,17 @@ document.addEventListener('DOMContentLoaded', () => {
     // --- REGISTRO DE EVENT LISTENERS ---
     function addEventListeners() {
         themeSwitcher.addEventListener('click', toggleTheme);
+
+        // Event listeners para navegación de juegos
+        const navButtons = document.querySelectorAll('.nav-btn');
+        navButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const gameIndex = parseInt(btn.dataset.game);
+                showGame(gameIndex);
+            });
+        });
     }
-    
+
     // --- INICIAR LA APLICACIÓN ---
     init();
 });
