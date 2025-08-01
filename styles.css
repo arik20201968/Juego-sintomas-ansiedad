@@ -1,0 +1,440 @@
+/* Importación de una fuente moderna */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap');
+
+/* --- VARIABLES CSS PARA TEMAS --- */
+:root {
+    --font-main: 'Poppins', sans-serif;
+    --transition-speed: 0.3s;
+
+    /* Tema Claro (Default) */
+    --bg-primary: #f4f7f9;
+    --bg-secondary: #ffffff;
+    --text-primary: #1a253c;
+    --text-secondary: #5a6479;
+    --color-accent: #007bff;
+    --color-accent-dark: #0056b3;
+    --color-correct: #28a745;
+    --color-incorrect: #dc3545;
+    --border-color: #dee2e6;
+    --shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+}
+
+body.dark-theme {
+    /* Tema Oscuro */
+    --bg-primary: #1a253c;
+    --bg-secondary: #243452;
+    --text-primary: #f4f7f9;
+    --text-secondary: #a0aec0;
+    --color-accent: #4299e1;
+    --color-accent-dark: #2b6cb0;
+    --color-correct: #48bb78;
+    --color-incorrect: #f56565;
+    --border-color: #4a5568;
+    --shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+/* --- ESTILOS GENERALES --- */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--font-main);
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    line-height: 1.6;
+    transition: background-color var(--transition-speed), color var(--transition-speed);
+    overflow-x: hidden;
+}
+
+main {
+    max-width: 1200px;
+    margin: 2rem auto;
+    padding: 0 1rem;
+}
+
+h1,
+h2,
+h3 {
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+p {
+    color: var(--text-secondary);
+    margin-bottom: 1rem;
+}
+
+/* --- HEADER Y BOTÓN DE TEMA --- */
+.main-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 2rem;
+    background-color: var(--bg-secondary);
+    box-shadow: var(--shadow);
+}
+
+.theme-button {
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+    transition: transform var(--transition-speed);
+}
+
+.theme-button:hover {
+    transform: scale(1.1) rotate(15deg);
+}
+
+/* --- SECCIONES DE JUEGO --- */
+.game-section {
+    display: none;
+    background-color: var(--bg-secondary);
+    padding: 2rem;
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+    margin-bottom: 2rem;
+    animation: fadeIn 0.5s ease-in-out;
+}
+
+.game-section.active {
+    display: block;
+}
+
+/* --- BARRA DE PROGRESO --- */
+.progress-bar-container {
+    width: 100%;
+    height: 10px;
+    background-color: var(--bg-primary);
+    border-radius: 5px;
+    margin: 1rem 0 2rem;
+    overflow: hidden;
+}
+
+.progress-bar {
+    width: 0%;
+    height: 100%;
+    background-color: var(--color-accent);
+    border-radius: 5px;
+    transition: width 0.5s ease-out;
+}
+
+/* --- JUEGO 1 Y 2: DRAG AND DROP --- */
+.options-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+    padding: 1rem;
+    border: 1px dashed var(--border-color);
+    border-radius: 8px;
+    margin-top: 1.5rem;
+}
+
+.draggable-item {
+    padding: 10px 15px;
+    background-color: var(--bg-primary);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    cursor: grab;
+    transition: background-color var(--transition-speed), transform var(--transition-speed), box-shadow var(--transition-speed);
+    user-select: none;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+}
+
+.draggable-item:hover {
+    background-color: var(--color-accent);
+    color: white;
+    transform: translateY(-2px);
+}
+
+.draggable-item.dragging {
+    opacity: 0.5;
+    transform: scale(1.05);
+    box-shadow: var(--shadow);
+    cursor: grabbing;
+}
+
+#sentence-container {
+    font-size: 1.2rem;
+    line-height: 2.5;
+    /* Mantenemos una buena separación vertical entre líneas */
+}
+
+/* --- ESTILOS DEL HUECO VACÍO (DROP-ZONE) --- */
+.drop-zone {
+    display: inline-block;
+    min-width: 120px;
+    /* Ancho mínimo para que el hueco sea visible */
+    height: 30px;
+    /* Altura fija para el hueco */
+    background-color: var(--bg-primary);
+    border: 2px dashed var(--border-color);
+    border-radius: 8px;
+    vertical-align: baseline;
+    /* Alinear con la base del texto para un ajuste perfecto */
+    transition: all var(--transition-speed);
+    padding: 2px 5px;
+}
+
+.drop-zone.drag-over {
+    border-color: var(--color-accent);
+    background-color: #e9f3ff;
+}
+
+body.dark-theme .drop-zone.drag-over {
+    background-color: var(--color-accent-dark);
+}
+
+/* --- ESTILOS CUANDO LA RESPUESTA ES CORRECTA --- */
+.drop-zone.correct {
+    /* El hueco se vuelve 'invisible' y se adapta al texto */
+    background-color: transparent;
+    border-color: transparent;
+    min-width: auto;
+    /* Permite que se encoja para ajustarse al texto */
+    height: auto;
+    padding: 0 4px;
+    /* Pequeño espaciado para que no se pegue al texto */
+    vertical-align: baseline;
+}
+
+/* --- ESTILOS PARA EL ITEM DENTRO de un hueco CORRECTO --- */
+.drop-zone.correct .draggable-item {
+    /* El item pierde su apariencia de 'botón' y se integra en la frase */
+    padding: 0;
+    margin: 0;
+    border: none;
+    background-color: transparent;
+    box-shadow: none;
+    color: var(--text-primary);
+    /* Hereda el color del texto principal */
+    font-weight: 600;
+    /* Lo hacemos negrita para que destaque */
+    cursor: default;
+    /* El cursor vuelve a ser normal */
+}
+
+/* Anulamos el efecto hover en los items ya colocados */
+.drop-zone.correct .draggable-item:hover {
+    background-color: transparent;
+    color: var(--text-primary);
+    transform: none;
+}
+
+/* --- JUEGO 2: LAYOUT DE SÍNTOMAS --- */
+.symptoms-game-layout {
+    display: flex;
+    gap: 2rem;
+    /* CAMBIO 1: Alinear los items al principio y permitir que se estiren */
+    align-items: stretch;
+}
+
+#symptoms-list-container {
+    flex: 1;
+    display: flex;
+    /* Lo convertimos en flexbox para controlar su contenido */
+    flex-direction: column;
+    /* CAMBIO 2: Eliminamos la altura fija para que pueda crecer dinámicamente */
+    /* height: 400px; <-- LÍNEA ELIMINADA */
+    min-height: 400px;
+    /* Le damos una altura mínima para el estado inicial */
+    overflow-y: auto;
+    /* Mantenemos el scroll si hay muchos items */
+}
+
+.symptoms-categories {
+    flex: 2;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+}
+
+.category-column {
+    display: flex;
+    flex-direction: column;
+    background-color: var(--bg-primary);
+    padding: 1rem;
+    border-radius: 8px;
+}
+
+.category-column h3 {
+    text-align: center;
+    margin-bottom: 1rem;
+    color: var(--text-secondary);
+}
+
+.drop-zone-column {
+    flex-grow: 1;
+    min-height: 300px;
+    border: 2px dashed var(--border-color);
+    border-radius: 8px;
+    padding: 10px;
+    transition: border-color var(--transition-speed), background-color var(--transition-speed);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.drop-zone-column.drag-over {
+    border-color: var(--color-accent);
+}
+
+/* NUEVA REGLA: Estilos para los items YA COLOCADOS en una categoría */
+.drop-zone-column .draggable-item {
+    font-size: 0.9rem;
+    /* Hacemos la letra un poco más pequeña */
+    padding: 6px 10px;
+    /* Reducimos el espaciado interno */
+    cursor: default;
+    /* El cursor vuelve a ser normal */
+}
+
+/* Anulamos el efecto hover en los items ya colocados */
+.drop-zone-column .draggable-item:hover {
+    background-color: var(--bg-primary);
+    /* Mantenemos el color de fondo */
+    color: var(--text-primary);
+    /* Mantenemos el color del texto */
+    transform: none;
+    /* Quitamos el efecto de elevación */
+}
+
+/* --- JUEGO 3: CUESTIONARIO --- */
+.question-block {
+    margin-bottom: 2rem;
+    border-left: 4px solid var(--border-color);
+    padding-left: 1.5rem;
+    transition: opacity 0.5s, max-height 0.5s, margin 0.5s, padding 0.5s;
+    overflow: hidden;
+}
+
+.question-block.disappearing {
+    opacity: 0;
+    max-height: 0 !important;
+    margin: 0;
+    padding: 0;
+    border: none;
+}
+
+.options-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 10px;
+    margin-top: 1rem;
+}
+
+.option-btn {
+    width: 100%;
+    padding: 12px;
+    font-family: var(--font-main);
+    font-size: 1rem;
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all var(--transition-speed);
+}
+
+.option-btn:hover {
+    background-color: var(--color-accent);
+    color: white;
+    border-color: var(--color-accent);
+}
+
+.option-btn.incorrect {
+    background-color: var(--color-incorrect);
+    color: white;
+    border-color: var(--color-incorrect);
+    animation: shake 0.5s;
+}
+
+/* --- NAVEGACIÓN Y UTILIDADES --- */
+#navigation-controls {
+    text-align: center;
+    margin-top: 1rem;
+}
+
+#next-game-btn {
+    padding: 12px 30px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    background-color: var(--color-accent);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color var(--transition-speed), transform var(--transition-speed);
+}
+
+#next-game-btn:hover {
+    background-color: var(--color-accent-dark);
+    transform: translateY(-2px);
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* --- ANIMACIONES --- */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes shake {
+
+    0%,
+    100% {
+        transform: translateX(0);
+    }
+
+    25% {
+        transform: translateX(-5px);
+    }
+
+    75% {
+        transform: translateX(5px);
+    }
+}
+
+/* --- RESPONSIVIDAD --- */
+@media (max-width: 992px) {
+    .symptoms-game-layout {
+        flex-direction: column;
+    }
+
+    #symptoms-list-container {
+        height: auto;
+        max-height: 250px;
+    }
+}
+
+@media (max-width: 768px) {
+    .symptoms-categories {
+        grid-template-columns: 1fr;
+    }
+
+    .main-header {
+        padding: 1rem;
+    }
+
+    main {
+        margin: 1rem auto;
+    }
+
+    .game-section {
+        padding: 1.5rem;
+    }
+}

@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Juego Interactivo de Psicología</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <header class="main-header">
+        <h1>Juegos de Psicología</h1>
+        <button id="theme-switcher" class="theme-button" aria-label="Cambiar tema">🌙</button>
+    </header>
+
+    <main id="app-container">
+
+        <!-- JUEGO 1: COMPLETAR LA FRASE -->
+        <section id="game-1" class="game-section active">
+            <h2>Juego 1: Define la Ansiedad</h2>
+            <p>Arrastra cada concepto al espacio que le corresponde para completar la definición.</p>
+            <div class="progress-bar-container"><div id="progress-bar-1" class="progress-bar"></div></div>
+            
+            <div id="sentence-container" class="drop-zone-container">
+                La ansiedad es una <div class="drop-zone" data-correct-id="ansiedad-1"></div> que conlleva elementos diversos de los dominios <div class="drop-zone" data-correct-id="ansiedad-2"></div> del funcionamiento humano. Se define como un <div class="drop-zone" data-correct-id="ansiedad-3"></div> que se activa al <div class="drop-zone" data-correct-id="ansiedad-4"></div> o circunstancias que se juzgan como <div class="drop-zone" data-correct-id="ansiedad-5"></div> porque se perciben como <div class="drop-zone" data-correct-id="ansiedad-6"></div>, <div class="drop-zone" data-correct-id="ansiedad-7"></div> que potencialmente podrían amenazar <div class="drop-zone" data-correct-id="ansiedad-8"></div> de un individuo. A diferencia del <div class="drop-zone" data-correct-id="ansiedad-9"></div>, que suele ser <div class="drop-zone" data-correct-id="ansiedad-10"></div> y una valoración automática básica de <div class="drop-zone" data-correct-id="ansiedad-11"></div>, la <div class="drop-zone" data-correct-id="ansiedad-12"></div> describe un <div class="drop-zone" data-correct-id="ansiedad-13"></div> o <div class="drop-zone" data-correct-id="ansiedad-14"></div>.
+            </div>
+
+            <div id="options-container-1" class="options-container">
+                <!-- Las opciones se generarán con JavaScript -->
+            </div>
+        </section>
+
+        <!-- JUEGO 2: CLASIFICAR SÍNTOMAS -->
+        <section id="game-2" class="game-section">
+            <h2>Juego 2: Clasifica los Síntomas</h2>
+            <p>Arrastra cada síntoma a su categoría correspondiente.</p>
+            <div class="progress-bar-container"><div id="progress-bar-2" class="progress-bar"></div></div>
+            
+            <div class="symptoms-game-layout">
+                <div id="symptoms-list-container" class="options-container vertical">
+                    <!-- Los síntomas se generarán con JavaScript -->
+                </div>
+                <div class="symptoms-categories">
+                    <div class="category-column"><h3>Fisiológicos</h3><div class="drop-zone-column" data-category="Fisiológicos"></div></div>
+                    <div class="category-column"><h3>Cognitivos</h3><div class="drop-zone-column" data-category="Cognitivos"></div></div>
+                    <div class="category-column"><h3>Conductuales</h3><div class="drop-zone-column" data-category="Conductuales"></div></div>
+                    <div class="category-column"><h3>Afectivos</h3><div class="drop-zone-column" data-category="Afectivos"></div></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- JUEGO 3: CUESTIONARIO -->
+        <section id="game-3" class="game-section">
+            <h2>Juego 3: Trastornos de Ansiedad</h2>
+            <p>Responde a las siguientes preguntas. ¡Las correctas desaparecerán!</p>
+            <div class="progress-bar-container"><div id="progress-bar-3" class="progress-bar"></div></div>
+
+            <div id="quiz-container">
+                <!-- Las preguntas se generarán con JavaScript -->
+            </div>
+        </section>
+        
+        <div id="navigation-controls">
+            <button id="next-game-btn" class="hidden">Siguiente Juego</button>
+        </div>
+
+    </main>
+    
+    <script id="game-data" type="application/json">
+    {
+        "game1": {
+            "dropZones": 14,
+            "options": [
+                {"id": "ansiedad-1", "text": "condición multifacética"},
+                {"id": "ansiedad-2", "text": "fisiológico, cognitivo, conductual y afectivo"},
+                {"id": "ansiedad-3", "text": "sistema complejo de respuesta"},
+                {"id": "ansiedad-4", "text": "anticipar sucesos"},
+                {"id": "ansiedad-5", "text": "muy aversivas"},
+                {"id": "ansiedad-6", "text": "acontecimientos imprevisibles"},
+                {"id": "ansiedad-7", "text": "incontrolables"},
+                {"id": "ansiedad-8", "text": "los intereses vitales"},
+                {"id": "ansiedad-9", "text": "miedo"},
+                {"id": "ansiedad-10", "text": "momentáneo"},
+                {"id": "ansiedad-11", "text": "peligro inminente"},
+                {"id": "ansiedad-12", "text": "ansiedad"},
+                {"id": "ansiedad-13", "text": "estado más duradero de amenaza"},
+                {"id": "ansiedad-14", "text": "\"aprensión ansiosa\""}
+            ]
+        },
+        "game2": {
+            "categories": ["Fisiológicos", "Cognitivos", "Conductuales", "Afectivos"],
+            "symptoms": [
+                {"text": "Aumento del ritmo cardíaco, palpitaciones", "category": "Fisiológicos"},
+                {"text": "Respiración entrecortada, respiración acelerada", "category": "Fisiológicos"},
+                {"text": "Dolor o presión en el pecho", "category": "Fisiológicos"},
+                {"text": "Sensación de asfixia", "category": "Fisiológicos"},
+                {"text": "Aturdimiento, mareo", "category": "Fisiológicos"},
+                {"text": "Sudores, sofocos, escalofríos", "category": "Fisiológicos"},
+                {"text": "Náusea, dolor de estómago, diarrea", "category": "Fisiológicos"},
+                {"text": "Temblores, estremecimientos", "category": "Fisiológicos"},
+                {"text": "Adormecimiento, temblor de brazos o piernas", "category": "Fisiológicos"},
+                {"text": "Debilidad, mareos, inestabilidad", "category": "Fisiológicos"},
+                {"text": "Músculos tensos, rigidez", "category": "Fisiológicos"},
+                {"text": "Sequedad de boca", "category": "Fisiológicos"},
+                {"text": "Miedo a perder el control, a ser incapaz de afrontarlo", "category": "Cognitivos"},
+                {"text": "Miedo al daño físico o a la muerte", "category": "Cognitivos"},
+                {"text": "Miedo a \"enloquecer\"", "category": "Cognitivos"},
+                {"text": "Miedo a la evaluación negativa de los demás", "category": "Cognitivos"},
+                {"text": "Pensamientos, imágenes o recuerdos atemorizantes", "category": "Cognitivos"},
+                {"text": "Percepciones de irrealidad o separación", "category": "Cognitivos"},
+                {"text": "Escasa concentración, confusión, distracción", "category": "Cognitivos"},
+                {"text": "Estrechamiento de la atención, hipervigilancia", "category": "Cognitivos"},
+                {"text": "Poca memoria", "category": "Cognitivos"},
+                {"text": "Dificultad de razonamiento, pérdida de objetividad", "category": "Cognitivos"},
+                {"text": "Evitación de las señales o situaciones de amenaza", "category": "Conductuales"},
+                {"text": "Huida, alejamiento", "category": "Conductuales"},
+                {"text": "Obtención de seguridad, reafirmación", "category": "Conductuales"},
+                {"text": "Inquietud, agitación, marcha", "category": "Conductuales"},
+                {"text": "Hiperventilación", "category": "Conductuales"},
+                {"text": "Quedarse helado, paralizado", "category": "Conductuales"},
+                {"text": "Dificultad para hablar", "category": "Conductuales"},
+                {"text": "Nerviosismo, tensión, embarullamiento", "category": "Afectivos"},
+                {"text": "Asustado, temeroso, aterrorizado", "category": "Afectivos"},
+                {"text": "Inquieto, asustadizo", "category": "Afectivos"},
+                {"text": "Impaciente, frustrado", "category": "Afectivos"}
+            ]
+        },
+        "game3": {
+            "questions": [
+                { "question": "Las conductas inhibitorias involuntarias (postura rígida, comunicación inarticulada, tartamudez, etc.) son comunes.", "options": ["Fobia Social", "TEPT", "TOC", "Trastorno de Angustia", "TAG"], "answer": "Fobia Social"},
+                { "question": "Síntomas adicionales incluyen: inquietud o impaciencia, fatigabilidad fácil, dificultad para concentrarse, irritabilidad, tensión muscular y alteraciones del sueño.", "options": ["Trastorno de Angustia", "TEPT", "TAG", "TOC", "Fobia Social"], "answer": "TAG"},
+                { "question": "Un aspecto clave es la interpretación catastrófica de sensaciones corporales como indicativas de un desastre inminente.", "options": ["TAG", "Trastorno de Angustia", "TEPT", "Fobia Social", "TOC"], "answer": "Trastorno de Angustia"},
+                { "question": "Ocurre en respuesta a uno o más estresores traumáticos.", "options": ["TAG", "TEPT", "TOC", "Trastorno de Angustia", "Fobia Social"], "answer": "TEPT"},
+                { "question": "La ansiedad se centra en la posibilidad de mostrar síntomas de ansiedad que sean percibidos por otros como debilidad o incompetencia.", "options": ["TOC", "TAG", "Fobia Social", "Trastorno de Angustia", "TEPT"], "answer": "Fobia Social"},
+                { "question": "Se caracteriza por una ansiedad y preocupación excesivas, crónicas y generalizadas que duran al menos 6 meses.", "options": ["Trastorno de Angustia", "TAG", "TEPT", "TOC", "Fobia Social"], "answer": "TAG"},
+                { "question": "Los síntomas de una crisis de angustia son: palpitaciones, sudoración, temblores, sensación de ahogo, miedo a morir, etc.", "options": ["TAG", "TEPT", "Trastorno de Angustia", "TOC", "Fobia Social"], "answer": "Trastorno de Angustia"},
+                { "question": "Implica un miedo acusado y persistente a situaciones sociales o actuaciones públicas por temor a ser evaluado negativamente.", "options": ["TOC", "TEPT", "Trastorno de Angustia", "Fobia Social", "TAG"], "answer": "Fobia Social"},
+                { "question": "Una característica prominente es la 'meta-preocupación' (preocupación sobre la preocupación).", "options": ["TEPT", "TOC", "TAG", "Trastorno de Angustia", "Fobia Social"], "answer": "TAG"},
+                { "question": "Las características principales son la aparición repetida de obsesiones y/o compulsiones.", "options": ["Trastorno de Angustia", "TOC", "TAG", "TEPT", "Fobia Social"], "answer": "TOC"},
+                { "question": "Existe un sesgo atencional para la amenaza social y una sobreestimación de la probabilidad y gravedad de la evaluación negativa.", "options": ["TAG", "TOC", "TEPT", "Fobia Social", "Trastorno de Angustia"], "answer": "Fobia Social"},
+                { "question": "Hay una alta auto-conciencia y auto-crítica en situaciones sociales temidas.", "options": ["TEPT", "Fobia Social", "TOC", "TAG", "Trastorno de Angustia"], "answer": "Fobia Social"},
+                { "question": "Síntomas incluyen: reexperimentación (flashbacks), evitación de estímulos asociados al trauma y embotamiento emocional.", "options": ["TOC", "TEPT", "TAG", "Trastorno de Angustia", "Fobia Social"], "answer": "TEPT"},
+                { "question": "Se caracteriza por crisis de angustia inesperadas y recurrentes que alcanzan su máxima expresión en 10 minutos.", "options": ["TAG", "TEPT", "Trastorno de Angustia", "TOC", "Fobia Social"], "answer": "Trastorno de Angustia"},
+                { "question": "Las obsesiones suelen asociarse con una elevación significativa de ansiedad, seguidas por una compulsión para reducir el malestar.", "options": ["TOC", "TAG", "TEPT", "Trastorno de Angustia", "Fobia Social"], "answer": "TOC"},
+                { "question": "La ansiedad anticipatoria es muy intensa y lleva a una evitación extensiva.", "options": ["TOC", "TAG", "Fobia Social", "TEPT", "Trastorno de Angustia"], "answer": "Fobia Social"},
+                { "question": "Título del trastorno: Trastorno de Ansiedad Generalizada.", "options": ["TOC", "TAG", "Fobia Social", "TEPT", "Trastorno de Angustia"], "answer": "TAG"},
+                { "question": "Título del trastorno: Trastorno Obsesivo-Compulsivo.", "options": ["TOC", "TAG", "TEPT", "Trastorno de Angustia", "Fobia Social"], "answer": "TOC"},
+                { "question": "Título del trastorno: Trastorno por Estrés Postraumático.", "options": ["TEPT", "Fobia Social", "TOC", "TAG", "Trastorno de Angustia"], "answer": "TEPT"}
+            ]
+        }
+    }
+    </script>
+    <script src="script.js"></script>
+</body>
+</html>
